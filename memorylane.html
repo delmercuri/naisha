@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestro camino – Recuerdos</title>
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- Estilos específicos de la galería -->
+    <style>
+
+        /* ==========================================
+           1. CONTENEDOR PRINCIPAL
+        ========================================== */
+
+        .wrap {
+            position: relative;
+            z-index: 5;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+
+            min-height: 100vh;
+            padding: 2.5rem 1rem 6rem;
+        }
+
+
+        /* ==========================================
+           2. ENCABEZADO
+        ========================================== */
+
+        .header {
+            max-width: 680px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 0.6rem;
+
+            color: var(--cream);
+            font-size: 2.8rem;
+            font-weight: 400;
+        }
+
+        .header h1 em {
+            color: var(--gold);
+        }
+
+        .header p {
+            color: var(--ink);
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+
+        /* ==========================================
+           3. CONTROLES DEL RECORRIDO
+        ========================================== */
+
+        .controls {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+
+        /* ==========================================
+           4. GALERÍA DE RECUERDOS
+        ========================================== */
+
+        .gallery {
+            display: flex;
+            gap: 2rem;
+
+            width: 100%;
+            max-width: 1200px;
+
+            overflow-x: auto;
+            padding: 2.5rem 2rem 3rem;
+
+            scroll-snap-type: x proximity;
+            scrollbar-color: var(--gold) transparent;
+        }
+
+
+        /* ==========================================
+           5. TARJETAS DE FOTOGRAFÍAS
+        ========================================== */
+
+        .card {
+            position: relative;
+
+            flex: 0 0 280px;
+
+            padding: 14px 14px 18px;
+
+            color: var(--ink);
+
+            background: #061a28;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            border-radius: 12px;
+
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+
+            transform: rotate(var(--r));
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+
+            scroll-snap-align: center;
+        }
+
+        /* Efecto al pasar el cursor */
+        .card:hover {
+            transform: rotate(0) scale(1.05);
+
+            box-shadow: 0 18px 40px rgba(0, 229, 255, 0.35);
+        }
+
+        /* Fotografías */
+        .card img {
+            display: block;
+
+            width: 100%;
+            height: 370px;
+
+            object-fit: cover;
+
+            border-radius: 2px;
+        }
+
+
+        /* ==========================================
+           6. DESCRIPCIÓN DE CADA RECUERDO
+        ========================================== */
+
+        .caption {
+            min-height: 4.5em;
+            margin-top: 14px;
+
+            font-size: 0.98rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+
+        /* ==========================================
+           7. INSIGNIA DECORATIVA
+        ========================================== */
+
+        .badge {
+            position: absolute;
+            top: -16px;
+            right: -12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 44px;
+            height: 44px;
+
+            font-size: 1.3rem;
+
+            background: var(--navy-700);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+        }
+
+
+        /* ==========================================
+           8. NAVEGACIÓN ENTRE PÁGINAS
+        ========================================== */
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+
+        /* ==========================================
+           9. DISEÑO RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 600px) {
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                flex-basis: 240px;
+            }
+
+            .card img {
+                height: 320px;
+            }
+
+        }
+
+
+/* ==============================================
+   ADAPTACIÓN MÓVIL
+================================================ */
+
+@media (max-width: 600px) {
+
+    .wrap {
+        min-height: 100svh;
+        padding: 2rem 0.7rem 2.5rem;
+        gap: 1rem;
+    }
+
+    .header {
+        padding: 0 0.5rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .header p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .gallery {
+        width: 100%;
+        gap: 1.2rem;
+        padding: 2rem 1rem 2.5rem;
+
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .card {
+        flex: 0 0 78vw;
+        max-width: 290px;
+        padding: 10px 10px 15px;
+    }
+
+    .card img {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+    }
+
+    .card:hover {
+        transform: rotate(var(--r));
+    }
+
+    .caption {
+        font-size: 0.9rem;
+        min-height: 4em;
+    }
+
+    .badge {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+
+    .nav {
+        width: 100%;
+        gap: 0.6rem;
+    }
+
+    .nav .btn {
+        font-size: 0.82rem;
+        padding: 0.7rem 0.9rem;
+    }
+
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. CONTENEDOR DE LA PÁGINA
+    ========================================== -->
+
+    <main class="wrap">
+
+
+        <!-- ==========================================
+             2. ENCABEZADO DE RECUERDOS
+        ========================================== -->
+
+        <header class="header">
+
+            <h1>
+                Nuestro <em>camino</em>
+            </h1>
+
+            <p>
+                Un recorrido por los momentos que más quiero de nuestra historia.
+                Pasa el cursor sobre cada foto y desliza para seguir descubriendo. 💙
+            </p>
+
+        </header>
+
+
+        <!-- ==========================================
+             3. BOTONES DEL RECORRIDO
+        ========================================== -->
+
+        <div class="controls">
+
+            <button class="btn ghost" id="start">
+                ▶ Iniciar recorrido
+            </button>
+
+            <button
+                class="btn ghost"
+                id="pause"
+                style="display: none;">
+
+                ⏸ Pausar
+
+            </button>
+
+        </div>
+
+
+        <!-- ==========================================
+             4. GALERÍA DINÁMICA
+        ========================================== -->
+
+        <section
+            class="gallery"
+            id="gallery"
+            aria-label="Galería de nuestros recuerdos">
+
+        </section>
+
+
+        <!-- ==========================================
+             5. BOTONES DE NAVEGACIÓN
+        ========================================== -->
+
+        <nav class="nav">
+
+            <button
+                class="btn ghost"
+                onclick="location.href='index.html'">
+
+                ← Volver al inicio
+
+            </button>
+
+            <button
+                class="btn"
+                onclick="location.href='caja.html'">
+
+                Siguiente sorpresa ✨
+
+            </button>
+
+        </nav>
+
+    </main>
+
+
+    <!-- ==========================================
+         6. JAVASCRIPT DE LA GALERÍA
+    ========================================== -->
+
+    <script>
+
+
+        // ==========================================
+        // 6.1. PERSONALIZACIÓN DE LOS RECUERDOS
+        // ==========================================
+
+        const recuerdos = [
+
+            {
+                img: "img/foto1.jpeg",
+                emoji: "❤️",
+                rot: -2,
+                text: "Un lugar bonito y tú a mi lado."
+            },
+
+            {
+                img: "img/foto2.jpeg",
+                emoji: "❤️",
+                rot: 3,
+                text: "Tu sonrisa siempre será mi favorita."
+            },
+
+            {
+                img: "img/foto3.jpeg",
+                emoji: "❤️",
+                rot: -1,
+                text: "Aventuras que quiero repetir contigo."
+            },
+
+            {
+                img: "img/foto4.jpeg",
+                emoji: "❤️",
+                rot: 2,
+                text: "Mi lugar favorito siempre será contigo."
+            },
+
+            {
+                img: "img/foto5.jpeg",
+                emoji: "❤️",
+                rot: -3,
+                text: "Contigo, hasta los caminos son especiales."  
+            },
+
+            {
+                img: "img/foto6.jpeg",
+                emoji: "❤️",
+                rot: 1,
+                text: "Mi persona favorita, hoy y siempre."
+            },
+
+
+        ];
+
+
+        // ==========================================
+        // 6.2. GENERAR TARJETAS DE RECUERDOS
+        // ==========================================
+
+        const gallery = document.getElementById("gallery");
+
+        recuerdos.forEach((recuerdo, index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            card.style.setProperty(
+                "--r",
+                recuerdo.rot + "deg"
+            );
+
+            card.innerHTML = `
+
+                <div class="badge">
+                    ${recuerdo.emoji}
+                </div>
+
+                <img
+                    src="${recuerdo.img}"
+                    alt="Recuerdo ${index + 1}"
+                    loading="lazy"
+                >
+
+                <div class="caption"></div>
+
+            `;
+
+            // Agregar descripción
+            card.querySelector(".caption").textContent =
+                recuerdo.text;
+
+            // Insertar tarjeta en la galería
+            gallery.appendChild(card);
+
+        });
+
+
+        // ==========================================
+        // 6.3. CONFIGURACIÓN DEL RECORRIDO
+        // ==========================================
+
+        let timer = null;
+
+        let cur = 0;
+
+        const start = document.getElementById("start");
+
+        const pause = document.getElementById("pause");
+
+
+        // ==========================================
+        // 6.4. MOSTRAR RECUERDO SELECCIONADO
+        // ==========================================
+
+        function show(index) {
+
+            const cards = gallery.querySelectorAll(".card");
+
+            const card = cards[index];
+
+            if (!card) return;
+
+            gallery.scrollTo({
+
+                left:
+                    card.offsetLeft -
+                    gallery.clientWidth / 2 +
+                    card.clientWidth / 2,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+        // ==========================================
+        // 6.5. INICIAR RECORRIDO AUTOMÁTICO
+        // ==========================================
+
+        start.onclick = () => {
+
+            // Evitar intervalos duplicados
+            clearInterval(timer);
+
+            start.style.display = "none";
+
+            pause.style.display = "inline-flex";
+
+            // Avanzar cada 3 segundos
+            timer = setInterval(() => {
+
+                cur = (cur + 1) % recuerdos.length;
+
+                show(cur);
+
+            }, 3000);
+
+        };
+
+
+        // ==========================================
+        // 6.6. PAUSAR RECORRIDO
+        // ==========================================
+
+        pause.onclick = () => {
+
+            clearInterval(timer);
+
+            timer = null;
+
+            pause.style.display = "none";
+
+            start.style.display = "inline-flex";
+
+        };
+
+
+        // ==========================================
+        // 6.7. ANIMACIÓN DE CORAZONES Y ESTRELLAS
+        // ==========================================
+
+        const items = [
+            "💙",
+            "💙",
+            "✨",
+            "🤍"
+        ];
+
+        setInterval(() => {
+
+            const el = document.createElement("div");
+
+            el.className = "float-el";
+
+            el.classList.add("bh");
+
+            // Selección aleatoria
+            el.textContent =
+                items[Math.floor(Math.random() * items.length)];
+
+            // Posición horizontal
+            el.style.left =
+                Math.random() * 100 + "vw";
+
+            // Tamaño
+            el.style.fontSize =
+                (Math.random() * 14 + 12) + "px";
+
+            el.style.transition =
+                "transform 9s linear";
+
+            document.body.appendChild(el);
+
+            // Movimiento vertical
+            requestAnimationFrame(() => {
+
+                el.style.transform =
+                    "translateY(" +
+                    (window.innerHeight + 100) +
+                    "px) rotate(" +
+                    (Math.random() * 240 - 120) +
+                    "deg)";
+
+            });
+
+            // Eliminar elemento
+            setTimeout(() => {
+
+                el.remove();
+
+            }, 9500);
+
+        }, 700);
+
+
+    </script>
+
+</body>
+</html>

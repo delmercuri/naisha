@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestro aniversario 💙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #010a12;
+            font-family: Arial, sans-serif;
+        }
+
+        #page {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Reproductor permanente */
+        .music-player {
+            position: fixed;
+            right: 15px;
+            bottom: 15px;
+            z-index: 99999;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 9px 14px;
+
+            background: rgba(1, 10, 18, 0.92);
+            border: 1px solid #00e5ff;
+            border-radius: 40px;
+
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+        }
+
+        .music-player button {
+            background: none;
+            border: none;
+            color: #7df3ff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .music-player input {
+            width: 75px;
+            accent-color: #00e5ff;
+        }
+
+        @media(max-width: 600px) {
+            .music-player {
+                right: 10px;
+                bottom: 10px;
+                padding: 7px 11px;
+                gap: 7px;
+            }
+
+            .music-player input {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Todas las páginas se mostrarán aquí -->
+    <iframe
+        id="page"
+        src="index.html"
+        allow="autoplay; fullscreen">
+    </iframe>
+
+    <!-- ÚNICA MÚSICA DE TODO EL PROYECTO -->
+    <audio id="globalMusic" loop preload="auto">
+        <source src="music/Reik, Matisse - Eres Tú (Letra Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Control permanente -->
+    <div class="music-player">
+
+        <button id="toggleMusic" aria-label="Reproducir música">
+            ▶️
+        </button>
+
+        <input
+            type="range"
+            id="volume"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.5"
+            aria-label="Volumen">
+
+    </div>
+
+    <script>
+
+        // ======================================
+        // REPRODUCTOR GLOBAL
+        // ======================================
+
+        const music = document.getElementById("globalMusic");
+
+        const toggle = document.getElementById("toggleMusic");
+
+        const volume = document.getElementById("volume");
+
+        music.volume = 0.5;
+
+
+        // ======================================
+        // INICIAR MÚSICA
+        // ======================================
+
+        async function startMusic() {
+
+            try {
+
+                await music.play();
+
+                toggle.textContent = "⏸️";
+
+            } catch (error) {
+
+                toggle.textContent = "▶️";
+
+            }
+
+        }
+
+
+        // ======================================
+        // PAUSAR Y REPRODUCIR
+        // ======================================
+
+        toggle.addEventListener("click", async () => {
+
+            if (music.paused) {
+
+                await startMusic();
+
+            } else {
+
+                music.pause();
+
+                toggle.textContent = "▶️";
+
+            }
+
+        });
+
+
+        // ======================================
+        // CONTROL DE VOLUMEN
+        // ======================================
+
+        volume.addEventListener("input", () => {
+
+            music.volume = Number(volume.value);
+
+        });
+
+
+        // ======================================
+        // NAVEGACIÓN ENTRE PÁGINAS
+        // ======================================
+
+        function navigateTo(url) {
+
+            document.getElementById("page").src = url;
+
+        }
+
+    </script>
+
+</body>
+</html>
