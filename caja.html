@@ -8,39 +8,28 @@
 
     <title>Una sorpresa para ti</title>
 
-    <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="theme.css">
 
-    <!-- Estilos específicos de la caja -->
     <style>
 
-        /* ==========================================
-           1. CONFIGURACIÓN GENERAL
-        ========================================== */
+        /* CONFIGURACIÓN GENERAL */
 
         body {
-            height: 100vh;
-
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 1rem;
-
             overflow: hidden;
         }
 
-
-        /* ==========================================
-           2. TÍTULO PRINCIPAL
-        ========================================== */
+        /* TÍTULO */
 
         .title {
             position: relative;
             z-index: 5;
-
             padding: 0 1rem;
-
             text-align: center;
         }
 
@@ -52,42 +41,29 @@
 
         .title p {
             margin-top: 0.4rem;
-
             color: var(--gold-soft);
             font-style: italic;
         }
 
-
-        /* ==========================================
-           3. ESCENARIO DE LA CAJA
-        ========================================== */
+        /* ESCENARIO */
 
         .stage {
             position: relative;
             z-index: 5;
-
             width: 260px;
             height: 330px;
-
             margin-top: 10px;
         }
 
-
-        /* ==========================================
-           4. CAJA DE REGALO
-        ========================================== */
+        /* CAJA */
 
         .box {
             position: absolute;
             bottom: 0;
             left: 50%;
-
             width: 200px;
-
             cursor: pointer;
-
             transform: translateX(-50%);
-
             animation: wiggle 2.4s ease-in-out infinite;
         }
 
@@ -96,14 +72,10 @@
             cursor: default;
         }
 
-
-        /* ==========================================
-           5. BASE DE LA CAJA
-        ========================================== */
+        /* BASE */
 
         .base {
             position: relative;
-
             width: 200px;
             height: 130px;
 
@@ -113,23 +85,17 @@
             );
 
             border-radius: 4px 4px 8px 8px;
-
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-
             overflow: hidden;
         }
 
-        /* Cinta dorada vertical */
         .base::before {
             content: "";
-
             position: absolute;
             top: 0;
             bottom: 0;
             left: 50%;
-
             width: 26px;
-
             transform: translateX(-50%);
 
             background: linear-gradient(
@@ -140,10 +106,7 @@
             );
         }
 
-
-        /* ==========================================
-           6. TAPA DE LA CAJA
-        ========================================== */
+        /* TAPA */
 
         .lid {
             position: absolute;
@@ -160,7 +123,6 @@
             );
 
             border-radius: 6px;
-
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
 
             transform-origin: left bottom;
@@ -170,17 +132,13 @@
                 opacity 0.6s 0.5s;
         }
 
-        /* Cinta de la tapa */
         .lid::before {
             content: "";
-
             position: absolute;
             top: 0;
             bottom: 0;
             left: 50%;
-
             width: 26px;
-
             transform: translateX(-50%);
 
             background: linear-gradient(
@@ -191,52 +149,37 @@
             );
         }
 
-        /* Moño decorativo */
         .lid::after {
             content: "🎀";
-
             position: absolute;
             top: -26px;
             left: 50%;
-
             font-size: 2rem;
-
             transform: translateX(-50%);
-
             filter: hue-rotate(190deg) saturate(1.4);
         }
 
-        /* Animación de apertura */
         .box.open .lid {
             transform: translate(-60px, -90px) rotate(-55deg);
             opacity: 0;
         }
 
-
-        /* ==========================================
-           7. REGALO QUE SALE DE LA CAJA
-        ========================================== */
+        /* CORAZÓN DEL REGALO */
 
         .gift {
             position: absolute;
             bottom: 90px;
             left: 50%;
             z-index: 2;
-
             text-align: center;
-
             opacity: 0;
-
             transform: translateX(-50%) scale(0);
         }
 
-        /* Corazón principal */
         .gift .heart {
             width: 1em;
             height: 1em;
-
             margin: 0 auto;
-
             font-size: 7.5rem;
 
             filter: drop-shadow(
@@ -246,7 +189,6 @@
             animation: beat 1.2s ease-in-out infinite;
         }
 
-        /* Texto dentro del corazón */
         .gift .say {
             position: absolute;
             top: 46%;
@@ -255,32 +197,22 @@
             color: #fff;
             font-size: 1.5rem;
             font-weight: bold;
-
             white-space: nowrap;
-
             letter-spacing: 0.04em;
 
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-
             transform: translate(-50%, -50%);
         }
 
-        /* Mostrar regalo al abrir la caja */
         .box.open ~ .gift,
         .gift.show {
             opacity: 1;
-
             animation: popout 1.3s cubic-bezier(.2, 1.4, .4, 1) 0.5s forwards;
         }
 
+        /* ANIMACIONES */
 
-        /* ==========================================
-           8. ANIMACIONES
-        ========================================== */
-
-        /* Salida del corazón */
         @keyframes popout {
-
             0% {
                 transform: translate(-50%, 40px) scale(0);
             }
@@ -288,28 +220,20 @@
             100% {
                 transform: translate(-50%, -85px) scale(1);
             }
-
         }
 
-        /* Latido del corazón */
         @keyframes beat {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: scale(1);
             }
 
             50% {
                 transform: scale(1.12);
             }
-
         }
 
-        /* Movimiento de la caja */
         @keyframes wiggle {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translateX(-50%) rotate(0);
             }
 
@@ -328,20 +252,14 @@
             40% {
                 transform: translateX(-50%) rotate(0);
             }
-
         }
 
-
-        /* ==========================================
-           9. MENSAJE FINAL
-        ========================================== */
+        /* MENSAJE FINAL */
 
         .final {
             position: relative;
             z-index: 5;
-
             min-height: 1.6rem;
-
             padding: 0 1rem;
 
             color: var(--gold-soft);
@@ -349,10 +267,7 @@
             text-align: center;
         }
 
-
-        /* ==========================================
-           10. BOTONES DE NAVEGACIÓN
-        ========================================== */
+        /* NAVEGACIÓN */
 
         .nav {
             position: relative;
@@ -364,116 +279,88 @@
             gap: 1rem;
         }
 
-
-        /* ==========================================
-           11. ADAPTACIÓN PARA MÓVILES
-        ========================================== */
+        /* MÓVILES */
 
         @media (max-width: 600px) {
+
+            body {
+                min-height: 100svh;
+                height: 100svh;
+                padding: 1rem 0.6rem;
+                gap: 0.8rem;
+            }
 
             .title h1 {
                 font-size: 1.7rem;
             }
 
+            .title p {
+                font-size: 0.9rem;
+            }
+
+            .stage {
+                width: 100%;
+                height: 290px;
+                margin-top: 0;
+            }
+
+            .box,
+            .box.open {
+                transform: translateX(-50%) scale(0.85);
+            }
+
+            .gift .heart {
+                font-size: 6rem;
+            }
+
+            .gift .say {
+                font-size: 1.25rem;
+            }
+
+            .final {
+                max-width: 95%;
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .nav {
+                width: 100%;
+                gap: 0.6rem;
+                padding: 0 0.3rem;
+            }
+
+            .nav .btn {
+                font-size: 0.82rem;
+                padding: 0.7rem 0.9rem;
+            }
         }
 
+        @media (max-height: 650px) and (max-width: 600px) {
 
-/* ==============================================
-   ADAPTACIÓN MÓVIL
-================================================ */
+            .stage {
+                height: 230px;
+            }
 
-@media (max-width: 600px) {
+            .box,
+            .box.open {
+                transform: translateX(-50%) scale(0.7);
+            }
 
-    body {
-        min-height: 100svh;
-        height: 100svh;
-        padding: 1rem 0.6rem;
-        gap: 0.8rem;
-    }
-
-    .title h1 {
-        font-size: 1.7rem;
-    }
-
-    .title p {
-        font-size: 0.9rem;
-    }
-
-    .stage {
-        width: 100%;
-        height: 290px;
-        margin-top: 0;
-    }
-
-    .box {
-        transform: translateX(-50%) scale(0.85);
-    }
-
-    .box.open {
-        transform: translateX(-50%) scale(0.85);
-    }
-
-    .gift .heart {
-        font-size: 6rem;
-    }
-
-    .gift .say {
-        font-size: 1.25rem;
-    }
-
-    .final {
-        max-width: 95%;
-        font-size: 0.9rem;
-        line-height: 1.5;
-    }
-
-    .nav {
-        width: 100%;
-        gap: 0.6rem;
-        padding: 0 0.3rem;
-    }
-
-    .nav .btn {
-        font-size: 0.82rem;
-        padding: 0.7rem 0.9rem;
-    }
-
-}
-
-/* Pantallas especialmente pequeñas */
-@media (max-height: 650px) and (max-width: 600px) {
-
-    .stage {
-        height: 230px;
-    }
-
-    .box,
-    .box.open {
-        transform: translateX(-50%) scale(0.7);
-    }
-
-    .gift .heart {
-        font-size: 5rem;
-    }
-
-}
-
+            .gift .heart {
+                font-size: 5rem;
+            }
+        }
 
     </style>
 </head>
 
 <body>
 
-
-    <!-- ==========================================
-         1. TÍTULO Y MENSAJE INICIAL
-    ========================================== -->
+    <!-- TÍTULO -->
 
     <header class="title">
 
-        <h1>
-            Tengo algo para ti 🎁
-        </h1>
+        <h1>Tengo algo para ti 🎁</h1>
 
         <p id="hint">
             Toca la cajita para abrirla
@@ -482,13 +369,10 @@
     </header>
 
 
-    <!-- ==========================================
-         2. CAJA Y REGALO
-    ========================================== -->
+    <!-- CAJA -->
 
     <main class="stage">
 
-        <!-- Caja de regalo -->
         <div
             class="box"
             id="box"
@@ -497,19 +381,15 @@
             aria-label="Abrir la caja"
             aria-expanded="false">
 
-            <!-- Tapa -->
             <div class="lid"></div>
 
-            <!-- Base -->
             <div class="base"></div>
 
         </div>
 
-
-        <!-- Corazón que aparece al abrir -->
         <div class="gift" id="gift">
 
-            <div class="heart bh"></div>
+            <div class="heart bh">💙</div>
 
             <div class="say">
                 Te amo
@@ -520,74 +400,60 @@
     </main>
 
 
-    <!-- ==========================================
-         3. MENSAJE FINAL
-    ========================================== -->
+    <!-- MENSAJE FINAL -->
 
     <p class="final" id="final"></p>
 
 
-    <!-- ==========================================
-         4. NAVEGACIÓN
-    ========================================== -->
+    <!-- NAVEGACIÓN -->
 
     <nav class="nav">
 
         <button
             class="btn ghost"
-            onclick="location.href='memorylane.html'">
+            onclick="navegar('memorylane.html')">
 
             ← Volver a los recuerdos
 
         </button>
 
         <button
-    class="btn"
-    onclick="location.href='letter.html'">
+            class="btn"
+            onclick="navegar('letter.html')">
 
-    Leer mi carta 💙
+            Leer mi carta 💙
 
-</button>
+        </button>
 
     </nav>
 
 
-    <!-- ==========================================
-         5. LIBRERÍAS EXTERNAS
-    ========================================== -->
+    <!-- LIBRERÍAS -->
 
-    <!-- Animaciones GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
 
-    <!-- Efectos de confeti -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.5.1/confetti.browser.min.js"></script>
 
 
-    <!-- ==========================================
-         6. JAVASCRIPT DE LA PÁGINA
-    ========================================== -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
-
         // ==========================================
-        // 6.1. CONFIGURACIÓN PERSONALIZABLE
+        // 1. CONFIGURACIÓN
         // ==========================================
 
-        // Dirección de la siguiente página
         const URL_GALAXIA =
             "https://bcdetaillspro.com/index.php?view=preview&id=ZGNiXzNldGFscG1ldA";
 
-        // Tiempo antes de redirigir
         const ESPERA_MS = 2500;
 
-        // Mensaje que aparecerá al abrir la caja
         const MENSAJE_FINAL =
             "Te amo hoy, mañana y siempre. Feliz aniversario, mi amor. 💙";
 
 
         // ==========================================
-        // 6.2. ELEMENTOS HTML
+        // 2. ELEMENTOS
         // ==========================================
 
         const box = document.getElementById("box");
@@ -598,27 +464,44 @@
 
         const final = document.getElementById("final");
 
-
-        // ==========================================
-        // 6.3. ESTADO DE LA CAJA
-        // ==========================================
-
         let opened = false;
 
 
         // ==========================================
-        // 6.4. NAVEGACIÓN A LA GALAXIA
+        // 3. NAVEGACIÓN CON REPRODUCTOR GLOBAL
+        // ==========================================
+
+        function navegar(url) {
+
+            if (
+                window.parent !== window &&
+                typeof window.parent.navigateTo === "function"
+            ) {
+
+                window.parent.navigateTo(url);
+
+            } else {
+
+                window.location.href = url;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // 4. ABRIR GALAXIA
         // ==========================================
 
         function irGalaxia() {
 
             document.body.style.transition = "opacity 1s";
 
-            document.body.style.opacity = 0;
+            document.body.style.opacity = "0";
 
             setTimeout(() => {
 
-                location.href = URL_GALAXIA;
+                navegar(URL_GALAXIA);
 
             }, 900);
 
@@ -626,7 +509,7 @@
 
 
         // ==========================================
-        // 6.5. EFECTO DE CONFETI
+        // 5. CONFETI
         // ==========================================
 
         function lanzarConfeti() {
@@ -655,7 +538,7 @@
 
 
         // ==========================================
-        // 6.6. ESCRITURA DEL MENSAJE FINAL
+        // 6. ESCRIBIR MENSAJE
         // ==========================================
 
         function escribirMensaje() {
@@ -680,7 +563,7 @@
 
 
         // ==========================================
-        // 6.7. LLUVIA DE CORAZONES
+        // 7. LLUVIA DE CORAZONES
         // ==========================================
 
         function lluviaCorazones() {
@@ -700,11 +583,9 @@
 
                     el.className = "float-el bh";
 
-                    // Seleccionar símbolo aleatorio
                     el.textContent =
                         items[Math.floor(Math.random() * items.length)];
 
-                    // Posición y tamaño
                     el.style.left =
                         Math.random() * 100 + "vw";
 
@@ -713,7 +594,6 @@
 
                     document.body.appendChild(el);
 
-                    // Animación de caída con GSAP
                     gsap.to(el, {
 
                         y: window.innerHeight + 120,
@@ -738,17 +618,15 @@
 
 
         // ==========================================
-        // 6.8. ABRIR CAJA DE REGALO
+        // 8. ABRIR CAJA
         // ==========================================
 
         function openBox() {
 
-            // Evitar aperturas repetidas
             if (opened) return;
 
             opened = true;
 
-            // Actualizar estado visual
             box.classList.add("open");
 
             box.setAttribute("aria-expanded", "true");
@@ -758,32 +636,34 @@
             hint.textContent = "¡Sorpresa! 💫";
 
 
-            // Lanzar confeti
+            // Confeti
+
             setTimeout(lanzarConfeti, 700);
 
 
-            // Escribir mensaje
+            // Mensaje
+
             setTimeout(escribirMensaje, 1600);
 
 
-            // Activar lluvia de corazones
+            // Corazones
+
             lluviaCorazones();
 
 
-            // Redirigir a la siguiente página
+            // Ir a la galaxia después de la animación
+
             setTimeout(irGalaxia, ESPERA_MS);
 
         }
 
 
         // ==========================================
-        // 6.9. EVENTOS DE INTERACCIÓN
+        // 9. EVENTOS
         // ==========================================
 
-        // Abrir mediante clic o toque
         box.addEventListener("click", openBox);
 
-        // Abrir mediante teclado
         box.addEventListener("keydown", (e) => {
 
             if (e.key === "Enter" || e.key === " ") {
@@ -795,7 +675,6 @@
             }
 
         });
-
 
     </script>
 

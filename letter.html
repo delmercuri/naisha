@@ -8,20 +8,17 @@
 
     <title>Una carta para ti 💙</title>
 
-    <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="theme.css">
 
-    <!-- Estilos específicos de la carta -->
     <style>
 
-        /* ==========================================
-           1. CONTENEDOR PRINCIPAL
-        ========================================== */
+        /* CONTENEDOR PRINCIPAL */
 
         .container {
             position: relative;
             z-index: 5;
 
+            width: 100%;
             max-width: 820px;
             margin: 0 auto;
             padding: 2.5rem 1.2rem 7rem;
@@ -30,10 +27,7 @@
             transition: opacity 1.2s;
         }
 
-
-        /* ==========================================
-           2. ENCABEZADO
-        ========================================== */
+        /* ENCABEZADO */
 
         header h1 {
             margin-bottom: 1.5rem;
@@ -48,10 +42,7 @@
             color: var(--gold);
         }
 
-
-        /* ==========================================
-           3. PAPEL Y CONTENIDO DE LA CARTA
-        ========================================== */
+        /* CARTA */
 
         .paper {
             min-height: 320px;
@@ -73,7 +64,6 @@
             white-space: pre-wrap;
         }
 
-        /* Cursor de escritura */
         .caret {
             display: inline-block;
             width: 2px;
@@ -91,37 +81,7 @@
             }
         }
 
-
-        /* ==========================================
-           4. VIDEO
-        ========================================== */
-
-        .video {
-            display: none;
-
-            margin-top: 1.6rem;
-
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-
-            border: 1px solid var(--gold);
-            border-radius: 8px;
-        }
-
-        .video.on {
-            display: block;
-        }
-
-        .video iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-
-        /* ==========================================
-           5. BOTONES Y ACCIONES
-        ========================================== */
+        /* BOTONES */
 
         .actions {
             display: flex;
@@ -132,10 +92,7 @@
             margin-top: 2rem;
         }
 
-
-        /* ==========================================
-           6. VENTANA MODAL
-        ========================================== */
+        /* MODAL */
 
         .modal-overlay {
             position: fixed;
@@ -188,7 +145,6 @@
             font-weight: 400;
         }
 
-        /* Botón para cerrar */
         .close {
             position: absolute;
             top: 8px;
@@ -203,10 +159,7 @@
             cursor: pointer;
         }
 
-
-        /* ==========================================
-           7. LISTA DE CANCIONES
-        ========================================== */
+        /* LISTA DE CANCIONES */
 
         .song {
             display: flex;
@@ -241,220 +194,134 @@
             opacity: 0.7;
         }
 
-        .song button {
-            width: 34px;
-            height: 34px;
-
-            color: var(--gold-soft);
-
-            background: none;
-            border: 1px solid var(--gold);
-            border-radius: 50%;
-
-            cursor: pointer;
-        }
-
-
-        /* ==========================================
-           8. CONTROL DE MÚSICA
-        ========================================== */
-
-        .music {
-            position: fixed;
-            right: 18px;
-            bottom: 18px;
-            z-index: 100;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 46px;
-            height: 46px;
-
-            font-size: 1.2rem;
-
-            background: rgba(1, 10, 18, 0.85);
-            border: 1px solid var(--gold);
-            border-radius: 50%;
-
-            cursor: pointer;
-        }
-
-
-        /* ==========================================
-           9. ADAPTACIÓN PARA MÓVILES
-        ========================================== */
+        /* ADAPTACIÓN MÓVIL */
 
         @media (max-width: 600px) {
 
+            body {
+                min-height: 100svh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 2rem 0.9rem 6rem;
+            }
+
             header h1 {
                 font-size: 1.8rem;
+                line-height: 1.3;
+                margin-bottom: 1.2rem;
             }
 
             .paper {
-                padding: 1.6rem 1.2rem;
+                width: 100%;
+                min-height: 250px;
+                padding: 1.5rem 1.1rem;
+                border-radius: 13px;
             }
 
             #typed {
-                font-size: 1rem;
+                font-size: 0.95rem;
+                line-height: 1.8;
+                overflow-wrap: break-word;
             }
 
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.7rem;
+                margin-top: 1.5rem;
+            }
+
+            .actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal {
+                width: 100%;
+                max-width: 420px;
+                max-height: 85svh;
+                padding: 1.5rem 1rem;
+            }
+
+            .song {
+                gap: 8px;
+            }
+
+            .song img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .song .t {
+                font-size: 0.9rem;
+            }
+
+            .song .a {
+                font-size: 0.75rem;
+            }
         }
-
-
-/* ==============================================
-   ADAPTACIÓN MÓVIL
-================================================ */
-
-@media (max-width: 600px) {
-
-    body {
-        min-height: 100svh;
-        overflow-x: hidden;
-        overflow-y: auto;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 2rem 0.9rem 6rem;
-    }
-
-    header h1 {
-        font-size: 1.8rem;
-        line-height: 1.3;
-        margin-bottom: 1.2rem;
-    }
-
-    .paper {
-        width: 100%;
-        min-height: 250px;
-        padding: 1.5rem 1.1rem;
-        border-radius: 13px;
-    }
-
-    #typed {
-        font-size: 0.95rem;
-        line-height: 1.8;
-        overflow-wrap: break-word;
-    }
-
-    .caret {
-        height: 1em;
-    }
-
-    .video {
-        width: 100%;
-        margin-top: 1.2rem;
-    }
-
-    .actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.7rem;
-        margin-top: 1.5rem;
-    }
-
-    .actions .btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .modal {
-        width: 100%;
-        max-width: 420px;
-        max-height: 85svh;
-        padding: 1.5rem 1rem;
-    }
-
-    .song {
-        gap: 8px;
-    }
-
-    .song img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .song .t {
-        font-size: 0.9rem;
-    }
-
-    .song .a {
-        font-size: 0.75rem;
-    }
-
-    .music {
-        width: 42px;
-        height: 42px;
-        right: 12px;
-        bottom: 12px;
-    }
-
-}
-
 
     </style>
 </head>
 
 <body>
 
-    <!-- ==========================================
-         1. CONTENIDO PRINCIPAL DE LA CARTA
-    ========================================== -->
+    <!-- CONTENIDO DE LA CARTA -->
 
     <main class="container" id="c">
 
         <header>
+
             <h1>
                 Para el amor de <em>mi vida</em> 💙
             </h1>
+
         </header>
 
-        <!-- Carta con efecto de escritura -->
         <div class="paper">
+
             <span id="typed"></span>
+
             <span class="caret"></span>
-        </div>
-
-
-        <!-- Video especial -->
-        <div class="video" id="video">
-
-            <!-- Reemplaza about:blank por tu URL de inserción -->
-            <iframe
-                src="about:blank"
-                allowfullscreen
-                title="Nuestro video especial">
-            </iframe>
 
         </div>
 
+        <!-- BOTONES -->
 
-        <!-- Botones de navegación -->
         <div class="actions">
 
-            <button class="btn ghost" onclick="location.href='https://bcdetaillspro.com/index.php?view=preview&id=ZGNiXzNldGFscG1ldA'">
-            ← Volver a la sorpresa
-          </button>
+            <button
+                class="btn ghost"
+                onclick="navegar('caja.html')">
 
-      
+                ← Volver a la sorpresa
+
+            </button>
+
+            <button
+                class="btn"
+                id="openSurprise">
+
+                Ver canciones especiales
+
+            </button>
 
         </div>
 
     </main>
 
 
-    <!-- ==========================================
-         2. MODAL DE LA SORPRESA
-    ========================================== -->
+    <!-- MODAL DE CANCIONES -->
 
     <div class="modal-overlay" id="overlay">
 
         <div class="modal">
 
-            <!-- Cerrar ventana -->
             <button
                 class="close"
                 id="close"
@@ -464,75 +331,38 @@
 
             </button>
 
-            <h2>🎉 Tu sorpresa 🎉</h2>
+            <h2>Tu sorpresa</h2>
 
             <h3>
                 Canciones que me recuerdan a nosotros 💙
             </h3>
 
-            <!-- Canciones generadas desde JavaScript -->
             <div id="songs"></div>
-
-            <!-- Regalo digital -->
-            <div class="actions">
-
-                <a class="btn" href="#" download>
-                    ⬇ Descargar tu regalo
-                </a>
-
-            </div>
 
         </div>
 
     </div>
 
 
-    <!-- ==========================================
-         3. BOTÓN DE MÚSICA
-    ========================================== -->
-
-    <button
-        class="music"
-        id="music"
-        title="Música"
-        aria-label="Activar o desactivar música">
-
-        🔇
-
-    </button>
-
-    <!-- Reproductor -->
-    <audio id="bg" loop>
-
-        <source
-            src="music/Reik, Matisse - Eres Tú (Letra Lyrics).mp3"
-            type="audio/mpeg">
-
-    </audio>
-
-
-    <!-- ==========================================
-         4. LIBRERÍA DE CONFETI
-    ========================================== -->
+    <!-- LIBRERÍA DE CONFETI -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.5.1/confetti.browser.min.js"></script>
 
 
-    <!-- ==========================================
-         5. JAVASCRIPT DE LA PÁGINA
-    ========================================== -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
-
         // ==========================================
-        // 5.1. PERSONALIZACIÓN DE LA CARTA
+        // 1. PERSONALIZACIÓN
         // ==========================================
 
         const NOMBRE_EL = "Cristobal";
+
         const TU_NOMBRE = "Naysha";
 
-const CARTA =
+        const CARTA =
+
 `Amor hoy cumplimos un año y todavía no puedo creer lo rápido que pasó el tiempo. Parece que fue ayer cuando empezamos y ya tenemos tantos recuerdos juntos.
 
 Gracias por estar conmigo, por tu paciencia, por tus risas, por todos tus detalles y por quedarte incluso en mis días difíciles. Contigo aprendí que el amor no es perfecto, pero sí es bonito cuando se cuida.
@@ -544,8 +374,31 @@ Feliz primer aniversario, mi amor. Gracias por un año tan lindo. Vamos por much
 Con todo mi amor,
 ${TU_NOMBRE}`;
 
+
         // ==========================================
-        // 5.2. LISTA DE CANCIONES
+        // 2. NAVEGACIÓN SIN INTERRUMPIR LA MÚSICA
+        // ==========================================
+
+        function navegar(url) {
+
+            if (
+                window.parent !== window &&
+                typeof window.parent.navigateTo === "function"
+            ) {
+
+                window.parent.navigateTo(url);
+
+            } else {
+
+                window.location.href = url;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // 3. LISTA DE CANCIONES
         // ==========================================
 
         const CANCIONES = [
@@ -584,18 +437,18 @@ ${TU_NOMBRE}`;
 
 
         // ==========================================
-        // 5.3. MOSTRAR CONTENIDO
+        // 4. MOSTRAR CONTENIDO
         // ==========================================
 
-        setTimeout(() => {
+        window.addEventListener("load", () => {
 
-            document.getElementById("c").style.opacity = 1;
+            document.getElementById("c").style.opacity = "1";
 
-        }, 300);
+        });
 
 
         // ==========================================
-        // 5.4. EFECTO DE ESCRITURA DE LA CARTA
+        // 5. EFECTO DE ESCRITURA
         // ==========================================
 
         const el = document.getElementById("typed");
@@ -610,11 +463,6 @@ ${TU_NOMBRE}`;
 
                 setTimeout(type, 28);
 
-            } else {
-
-                // Mostrar video al terminar la carta
-                document.getElementById("video").classList.add("on");
-
             }
 
         }
@@ -623,7 +471,7 @@ ${TU_NOMBRE}`;
 
 
         // ==========================================
-        // 5.5. GENERAR LISTA DE CANCIONES
+        // 6. GENERAR CANCIONES
         // ==========================================
 
         const list = document.getElementById("songs");
@@ -634,21 +482,30 @@ ${TU_NOMBRE}`;
 
             d.className = "song";
 
-            d.innerHTML = `
-                <img src="${s.img}" alt="${s.t}">
+            const img = document.createElement("img");
 
-                <div class="info">
-                    <div class="t"></div>
-                    <div class="a"></div>
-                </div>
+            img.src = s.img;
+            img.alt = s.t;
 
-                <button type="button" aria-label="Reproducir">
-                    ▶
-                </button>
-            `;
+            const info = document.createElement("div");
 
-            d.querySelector(".t").textContent = s.t;
-            d.querySelector(".a").textContent = s.a;
+            info.className = "info";
+
+            const title = document.createElement("div");
+
+            title.className = "t";
+            title.textContent = s.t;
+
+            const artist = document.createElement("div");
+
+            artist.className = "a";
+            artist.textContent = s.a;
+
+            info.appendChild(title);
+            info.appendChild(artist);
+
+            d.appendChild(img);
+            d.appendChild(info);
 
             list.appendChild(d);
 
@@ -656,51 +513,36 @@ ${TU_NOMBRE}`;
 
 
         // ==========================================
-        // 5.6. ABRIR MODAL Y LANZAR CONFETI
+        // 7. ABRIR MODAL Y LANZAR CONFETI
         // ==========================================
 
         const ov = document.getElementById("overlay");
 
-        document.getElementById("surprise").onclick = () => {
+        document.getElementById("openSurprise").addEventListener("click", () => {
 
             ov.classList.add("on");
 
-            confetti({
+            if (typeof confetti === "function") {
 
-                particleCount: 140,
-                spread: 80,
+                confetti({
 
-                origin: {
-                    y: 0.6
-                },
+                    particleCount: 140,
 
-                colors: [
-                    "#00e5ff",
-                    "#7df3ff",
-                    "#0a3347",
-                    "#ffffff",
-                    "#3b82ff"
-                ]
+                    spread: 80,
 
-            });
+                    origin: {
+                        y: 0.6
+                    },
 
-        };
+                    colors: [
+                        "#00e5ff",
+                        "#7df3ff",
+                        "#0a3347",
+                        "#ffffff",
+                        "#3b82ff"
+                    ]
 
-
-        // Cerrar modal con botón
-        document.getElementById("close").onclick = () => {
-
-            ov.classList.remove("on");
-
-        };
-
-
-        // Cerrar modal haciendo clic fuera
-        ov.addEventListener("click", (e) => {
-
-            if (e.target === ov) {
-
-                ov.classList.remove("on");
+                });
 
             }
 
@@ -708,45 +550,40 @@ ${TU_NOMBRE}`;
 
 
         // ==========================================
-        // 5.7. CONTROL DE MÚSICA
+        // 8. CERRAR MODAL
         // ==========================================
 
-        const bg = document.getElementById("bg");
-        const mu = document.getElementById("music");
+        function cerrarModal() {
 
-        let on = false;
+            ov.classList.remove("on");
 
-        bg.volume = 0.4;
+        }
 
-        mu.onclick = async () => {
+        document.getElementById("close").addEventListener("click", cerrarModal);
 
-            if (on) {
+        ov.addEventListener("click", (e) => {
 
-                bg.pause();
-                on = false;
+            if (e.target === ov) {
 
-            } else {
-
-                try {
-
-                    await bg.play();
-                    on = true;
-
-                } catch (error) {
-
-                    on = false;
-
-                }
+                cerrarModal();
 
             }
 
-            mu.textContent = on ? "🔊" : "🔇";
+        });
 
-        };
+        document.addEventListener("keydown", (e) => {
+
+            if (e.key === "Escape") {
+
+                cerrarModal();
+
+            }
+
+        });
 
 
         // ==========================================
-        // 5.8. ANIMACIÓN DE CORAZONES CAYENDO
+        // 9. CORAZONES Y ESTRELLAS
         // ==========================================
 
         const items = [
@@ -758,29 +595,26 @@ ${TU_NOMBRE}`;
 
         setInterval(() => {
 
-            const e = document.createElement("div");
+            const heart = document.createElement("div");
 
-            e.className = "float-el";
-            e.classList.add("bh");
+            heart.className = "float-el bh";
 
-            // Seleccionar corazón o estrella aleatoriamente
-            e.textContent =
+            heart.textContent =
                 items[Math.floor(Math.random() * items.length)];
 
-            // Posición y tamaño
-            e.style.left = Math.random() * 100 + "vw";
+            heart.style.left =
+                Math.random() * 100 + "vw";
 
-            e.style.fontSize =
+            heart.style.fontSize =
                 (Math.random() * 14 + 12) + "px";
 
-            e.style.transition = "transform 10s linear";
+            heart.style.transition = "transform 10s linear";
 
-            document.body.appendChild(e);
+            document.body.appendChild(heart);
 
-            // Iniciar movimiento
             requestAnimationFrame(() => {
 
-                e.style.transform =
+                heart.style.transform =
                     "translateY(" +
                     (window.innerHeight + 100) +
                     "px) rotate(" +
@@ -789,15 +623,13 @@ ${TU_NOMBRE}`;
 
             });
 
-            // Eliminar elemento después de la animación
             setTimeout(() => {
 
-                e.remove();
+                heart.remove();
 
             }, 10500);
 
         }, 800);
-
 
     </script>
 

@@ -8,28 +8,24 @@
 
     <title>Feliz Aniversario, mi amor</title>
 
-    <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="theme.css">
 
-    <!-- Estilos específicos de esta página -->
     <style>
-        /* Configuración general */
+
         body {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
         }
 
-        /* Contenedor principal */
         .container {
             position: relative;
             z-index: 10;
             width: 90%;
             max-width: 760px;
             padding: 3rem 2.5rem;
-
             text-align: center;
 
             background: rgba(1, 10, 18, 0.55);
@@ -40,10 +36,8 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
         }
 
-        /* Texto superior */
         .kicker {
             margin-bottom: 1rem;
-
             color: var(--gold-soft);
             font-size: 0.85rem;
             letter-spacing: 0.35em;
@@ -53,10 +47,8 @@
             animation: fade 1s forwards 0.3s;
         }
 
-        /* Título principal */
         h1 {
             margin-bottom: 1rem;
-
             color: var(--cream);
             font-size: 3.3rem;
             font-weight: 400;
@@ -71,7 +63,6 @@
             font-style: italic;
         }
 
-        /* Separador */
         .divider {
             width: 120px;
             height: 1px;
@@ -85,16 +76,14 @@
             );
         }
 
-        /* Mensaje animado */
         .subtitle {
             min-height: 2rem;
             margin-bottom: 2rem;
-
             color: var(--ink);
             font-size: 1.25rem;
+            line-height: 1.6;
         }
 
-        /* Cursor del efecto de escritura */
         .cursor {
             display: inline-block;
             width: 2px;
@@ -107,13 +96,16 @@
             animation: blink 0.8s infinite;
         }
 
-        /* Botón de inicio */
         #go {
             opacity: 0;
             animation: fade 1s forwards 3.2s;
         }
 
-        /* Animaciones */
+        #go:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+
         @keyframes fade {
             to {
                 opacity: 1;
@@ -138,76 +130,47 @@
             }
         }
 
-        /* Adaptación a móviles */
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2.2rem;
-            }
 
-            .subtitle {
-                font-size: 1.05rem;
+            body {
+                min-height: 100svh;
+                height: 100svh;
+                padding: 1rem;
             }
 
             .container {
+                width: 100%;
+                max-width: 100%;
                 padding: 2rem 1.2rem;
+                border-radius: 16px;
             }
-    
+
+            .kicker {
+                font-size: 0.7rem;
+                letter-spacing: 0.2em;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 9vw, 2.5rem);
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                line-height: 1.6;
+                min-height: 3rem;
+            }
+
+            #go {
+                width: 100%;
+                justify-content: center;
+            }
         }
-
-
-/* ==============================================
-   ADAPTACIÓN MÓVIL
-================================================ */
-
-@media (max-width: 600px) {
-
-    body {
-        min-height: 100svh;
-        height: 100svh;
-        padding: 1rem;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 2rem 1.2rem;
-        border-radius: 16px;
-    }
-
-    .kicker {
-        font-size: 0.7rem;
-        letter-spacing: 0.2em;
-    }
-
-    h1 {
-        font-size: clamp(2rem, 9vw, 2.5rem);
-    }
-
-    .subtitle {
-        font-size: 1rem;
-        line-height: 1.6;
-        min-height: 3rem;
-    }
-
-    #go {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .audio-controls {
-        bottom: 12px;
-        right: 12px;
-    }
-
-}
-
 
     </style>
 </head>
 
 <body>
 
-    <!-- Presentación de aniversario -->
     <main class="container">
 
         <p class="kicker">
@@ -232,37 +195,8 @@
 
     </main>
 
-    <!-- Controles de música -->
-    <div class="audio-controls">
-
-        <button id="play-pause" aria-label="Reproducir o pausar">
-            ▶️
-        </button>
-
-        <input
-            type="range"
-            id="volume"
-            min="0"
-            max="1"
-            step="0.1"
-            value="0.5"
-            aria-label="Volumen"
-        >
-
-    </div>
-
-    <!-- Reproductor de audio -->
-    <audio id="song" loop>
-        <source
-            src="music/Reik, Matisse - Eres Tú (Letra Lyrics).mp3"
-            type="audio/mp3"
-        >
-    </audio>
-
-    <!-- Librería GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
 
-    <!-- JavaScript de la página -->
     <script>
 
         // ==========================================
@@ -281,92 +215,38 @@
 
         const typed = document.getElementById("typed");
 
-        setTimeout(function escribir() {
+        function escribirMensaje() {
 
             if (i < MENSAJE.length) {
 
                 typed.textContent += MENSAJE[i++];
 
-                setTimeout(escribir, 45);
+                setTimeout(escribirMensaje, 45);
+
             }
-
-        }, 1600);
-
-
-        // ==========================================
-        // 3. CONFIGURACIÓN DE MÚSICA
-        // ==========================================
-
-        const audio = document.getElementById("song");
-        const playPause = document.getElementById("play-pause");
-        const volume = document.getElementById("volume");
-
-        let playing = false;
-
-        audio.volume = volume.value;
-
-        // Actualizar icono de reproducción
-        function setIcon() {
-
-            playPause.textContent = playing ? "⏸️" : "▶️";
 
         }
 
-        // Intentar reproducir música al cargar
-        window.addEventListener("load", () => {
-
-            setTimeout(() => {
-
-                audio.play()
-                    .then(() => {
-                        playing = true;
-                        setIcon();
-                    })
-                    .catch(() => {
-                        playing = false;
-                        setIcon();
-                    });
-
-            }, 1000);
-
-        });
-
-        // Reproducir o pausar música
-        playPause.addEventListener("click", async () => {
-
-            if (playing) {
-
-                audio.pause();
-                playing = false;
-
-            } else {
-
-                try {
-                    await audio.play();
-                    playing = true;
-                } catch (error) {
-                    playing = false;
-                }
-
-            }
-
-            setIcon();
-
-        });
-
-        // Control de volumen
-        volume.addEventListener("input", () => {
-
-            audio.volume = Number(volume.value);
-
-        });
+        setTimeout(escribirMensaje, 1600);
 
 
         // ==========================================
-        // 4. NAVEGACIÓN A LA SIGUIENTE PÁGINA
+        // 3. NAVEGACIÓN CON MÚSICA GLOBAL
         // ==========================================
+
+        let navegando = false;
 
         function goNext() {
+
+            if (navegando) return;
+
+            navegando = true;
+
+            const boton = document.getElementById("go");
+
+            boton.disabled = true;
+
+            boton.textContent = "Preparando nuestra sorpresa... 💙";
 
             gsap.to("#go", {
 
@@ -377,7 +257,18 @@
 
                 onComplete: () => {
 
-                    window.location.href = "memorylane.html";
+                    if (
+                        window.parent !== window &&
+                        typeof window.parent.navigateTo === "function"
+                    ) {
+
+                        window.parent.navigateTo("memorylane.html");
+
+                    } else {
+
+                        window.location.href = "memorylane.html";
+
+                    }
 
                 }
 
@@ -387,7 +278,7 @@
 
 
         // ==========================================
-        // 5. EFECTO DE LLUVIA DE CORAZONES Y ESTRELLAS
+        // 4. LLUVIA DE CORAZONES Y ESTRELLAS
         // ==========================================
 
         function rain() {
@@ -407,13 +298,13 @@
 
                     const el = document.createElement("div");
 
-                    el.className = "float-el";
-                    el.classList.add("bh");
+                    el.className = "float-el bh";
 
                     el.textContent =
                         items[Math.floor(Math.random() * items.length)];
 
-                    el.style.left = Math.random() * 100 + "vw";
+                    el.style.left =
+                        Math.random() * 100 + "vw";
 
                     el.style.fontSize =
                         (Math.random() * 18 + 12) + "px";
@@ -442,10 +333,13 @@
 
         }
 
-        // Iniciar efectos al cargar
+
+        // ==========================================
+        // 5. INICIAR EFECTOS
+        // ==========================================
+
         window.addEventListener("load", rain);
 
-        // Repetir efecto cada 10 segundos
         setInterval(rain, 10000);
 
     </script>
