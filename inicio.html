@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feliz Aniversario, mi amor</title>
+
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 760px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+
+            background: rgba(1, 10, 18, 0.55);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            border-radius: 14px;
+
+            backdrop-filter: blur(6px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .kicker {
+            margin-bottom: 1rem;
+            color: var(--gold-soft);
+            font-size: 0.85rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+
+            opacity: 0;
+            animation: fade 1s forwards 0.3s;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+            color: var(--cream);
+            font-size: 3.3rem;
+            font-weight: 400;
+            line-height: 1.15;
+
+            opacity: 0;
+            animation: rise 1.4s forwards 0.6s;
+        }
+
+        h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .divider {
+            width: 120px;
+            height: 1px;
+            margin: 0 auto 1.5rem;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--gold),
+                transparent
+            );
+        }
+
+        .subtitle {
+            min-height: 2rem;
+            margin-bottom: 2rem;
+            color: var(--ink);
+            font-size: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            margin-left: 3px;
+
+            background: var(--gold);
+            vertical-align: text-bottom;
+
+            animation: blink 0.8s infinite;
+        }
+
+        #go {
+            opacity: 0;
+            animation: fade 1s forwards 3.2s;
+        }
+
+        #go:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+
+        @keyframes fade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                min-height: 100svh;
+                height: 100svh;
+                padding: 1rem;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 2rem 1.2rem;
+                border-radius: 16px;
+            }
+
+            .kicker {
+                font-size: 0.7rem;
+                letter-spacing: 0.2em;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 9vw, 2.5rem);
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                line-height: 1.6;
+                min-height: 3rem;
+            }
+
+            #go {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <p class="kicker">
+            Nuestro aniversario
+        </p>
+
+        <h1>
+            Feliz Aniversario,<br>
+            <em>mi amor</em> 💙
+        </h1>
+
+        <div class="divider"></div>
+
+        <p class="subtitle">
+            <span id="typed"></span>
+            <span class="cursor"></span>
+        </p>
+
+        <button class="btn" id="go" onclick="goNext()">
+            Comenzar
+        </button>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+    <script>
+
+        // ==========================================
+        // 1. CONFIGURACIÓN DEL MENSAJE
+        // ==========================================
+
+        const MENSAJE =
+            "Tengo una sorpresa preparada para ti. ¿Listo para recordar lo nuestro?";
+
+
+        // ==========================================
+        // 2. EFECTO DE ESCRITURA
+        // ==========================================
+
+        let i = 0;
+
+        const typed = document.getElementById("typed");
+
+        function escribirMensaje() {
+
+            if (i < MENSAJE.length) {
+
+                typed.textContent += MENSAJE[i++];
+
+                setTimeout(escribirMensaje, 45);
+
+            }
+
+        }
+
+        setTimeout(escribirMensaje, 1600);
+
+
+        // ==========================================
+        // 3. NAVEGACIÓN CON MÚSICA GLOBAL
+        // ==========================================
+
+        let navegando = false;
+
+        function goNext() {
+
+            if (navegando) return;
+
+            navegando = true;
+
+            const boton = document.getElementById("go");
+
+            boton.disabled = true;
+
+            boton.textContent = "Preparando nuestra sorpresa... 💙";
+
+            gsap.to("#go", {
+
+                scale: 1.15,
+                yoyo: true,
+                repeat: 1,
+                duration: 0.25,
+
+                onComplete: () => {
+
+                    if (
+                        window.parent !== window &&
+                        typeof window.parent.navigateTo === "function"
+                    ) {
+
+                        window.parent.navigateTo("memorylane.html");
+
+                    } else {
+
+                        window.location.href = "memorylane.html";
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ==========================================
+        // 4. LLUVIA DE CORAZONES Y ESTRELLAS
+        // ==========================================
+
+        function rain() {
+
+            const items = [
+                "💙",
+                "💙",
+                "✨",
+                "⭐",
+                "🤍",
+                "💛"
+            ];
+
+            for (let n = 0; n < 40; n++) {
+
+                setTimeout(() => {
+
+                    const el = document.createElement("div");
+
+                    el.className = "float-el bh";
+
+                    el.textContent =
+                        items[Math.floor(Math.random() * items.length)];
+
+                    el.style.left =
+                        Math.random() * 100 + "vw";
+
+                    el.style.fontSize =
+                        (Math.random() * 18 + 12) + "px";
+
+                    document.body.appendChild(el);
+
+                    gsap.to(el, {
+
+                        y: window.innerHeight + 120,
+
+                        x: "+=" + (Math.random() * 160 - 80),
+
+                        rotation: Math.random() * 300 - 150,
+
+                        duration: Math.random() * 8 + 6,
+
+                        ease: "none",
+
+                        onComplete: () => el.remove()
+
+                    });
+
+                }, n * 250);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // 5. INICIAR EFECTOS
+        // ==========================================
+
+        window.addEventListener("load", rain);
+
+        setInterval(rain, 10000);
+
+    </script>
+
+</body>
+</html>
